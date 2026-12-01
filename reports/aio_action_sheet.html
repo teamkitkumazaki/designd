@@ -215,7 +215,7 @@
 <tbody>
 
 <tr>
-  <td class="cat cat-quick" rowspan="3">技術対応<br>(低コスト・<br>すぐ着手可)</td>
+  <td class="cat cat-quick" rowspan="4">技術対応<br>(低コスト・<br>すぐ着手可)</td>
   <td class="item-name">重複title/OGPタグの解消</td>
   <td>現状、本番サイトで<b>titleタグとog:imageが2重出力</b>されている不具合を特定。原因は①WordPress標準機能(title-tag)と独自コードの出力が重複、②header.php内に存在しない旧テーマフォルダの画像(404)がハードコードされている点。</td>
   <td class="effect">AIがページ内容を誤認するリスクを解消。SNSシェア時のサムネイル表示も正常化し、シェア経由の流入機会損失を防止。</td>
@@ -228,6 +228,13 @@
   <td class="effect">AIが「会社概要」「記事」等の情報を機械的に正確把握できるようになり、<b>AI回答内での引用確率が向上</b>。検索結果のリッチリザルト表示にも寄与。</td>
   <td class="prio-high"><span class="badge-h">高</span></td>
   <td>中(1〜2日)</td>
+</tr>
+<tr>
+  <td class="item-name">制作実績(Works)のCreativeWork構造化データ化</td>
+  <td>Works詳細ページは既に「クライアント名」「制作期間」「業務領域(Creative/Art Direction等)」がフィールドとして整理済み。これを<b>CreativeWork型</b>としてJSON-LD化し、クライアント名をOrganizationとして関連付け。一覧ページは実績群をItemListとして束ねる。</td>
+  <td class="effect">「〇〇業界 ブランディング 実績」等の検索・AI回答で<b>具体的な事例として提示されやすくなる</b>。クライアント企業名での指名検索からの流入増、新規引き合い時の「実績の裏取り」フェーズでの被引用も期待できる。</td>
+  <td class="prio-high"><span class="badge-h">高</span></td>
+  <td>小〜中(1日程度)</td>
 </tr>
 <tr>
   <td class="item-name">canonicalタグの追加</td>
