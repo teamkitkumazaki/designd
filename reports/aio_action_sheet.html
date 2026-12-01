@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>DESIGND AIO(生成AI検索最適化)対策 1枚資料</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm 12mm 6mm 12mm; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    color: #222;
+    line-height: 1.35;
+    font-size: 10px;
+    margin: 0;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1a2744;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+  .header .eyebrow {
+    letter-spacing: 0.15em;
+    font-size: 9.5px;
+    color: #2f5fd9;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .header h1 {
+    font-size: 16px;
+    margin: 0;
+    color: #1a2744;
+    font-weight: 700;
+  }
+  .header .meta {
+    font-size: 9.5px;
+    color: #666;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .why-strip {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .why-box {
+    flex: 1;
+    background: linear-gradient(135deg, #1a2744 0%, #2f5fd9 100%);
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .why-box .num {
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .why-box .desc {
+    font-size: 8.3px;
+    line-height: 1.25;
+    opacity: 0.95;
+  }
+  .why-box .desc b { font-size: 8.8px; }
+
+  .lead {
+    background: #f4f7fd;
+    border: 1px solid #dde5f5;
+    border-radius: 5px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    font-size: 9.3px;
+    color: #333;
+  }
+
+  .prereq {
+    background: #fff4e5;
+    border: 1.5px solid #e8a93d;
+    border-radius: 5px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    font-size: 9.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .prereq .tag {
+    background: #c0392b;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.7px;
+    table-layout: fixed;
+  }
+  table.matrix th {
+    background: #223360;
+    color: #fff;
+    font-weight: 600;
+    padding: 3px 6px;
+    text-align: center;
+    font-size: 9px;
+  }
+  table.matrix td {
+    border: 1px solid #d4dae6;
+    padding: 3px 7px;
+    vertical-align: top;
+    line-height: 1.3;
+  }
+  table.matrix tr:nth-child(even) td { background: #f7f9fc; }
+  td.cat {
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 9px;
+    border-radius: 0;
+  }
+  .cat-quick { background: #2f5fd9; }
+  .cat-mid { background: #1e8e3e; }
+  .cat-opt { background: #8a8a8a; }
+  td.item-name { font-weight: 700; color: #1a2744; }
+  td.prio-high { text-align:center; }
+  .badge-h { background:#c0392b; color:#fff; border-radius:10px; padding:2px 8px; font-size:8.5px; font-weight:700; }
+  .badge-m { background:#e8a93d; color:#fff; border-radius:10px; padding:2px 8px; font-size:8.5px; font-weight:700; }
+  .badge-l { background:#9aa5b8; color:#fff; border-radius:10px; padding:2px 8px; font-size:8.5px; font-weight:700; }
+  .effect { color: #1e8e3e; font-weight: 700; }
+  .note-small { color:#888; font-size:8.3px; }
+
+  .footer-notes {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .footer-notes .fn {
+    flex: 1;
+    font-size: 8px;
+    color: #555;
+    background: #f6f8fc;
+    border-left: 3px solid #2f5fd9;
+    padding: 3px 7px;
+    border-radius: 3px;
+    line-height: 1.3;
+  }
+  .footer-notes .fn b { color:#1a2744; }
+  .footer-bottom {
+    text-align: center;
+    font-size: 7.3px;
+    color: #999;
+    margin-top: 4px;
+    border-top: 1px solid #eee;
+    padding-top: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="eyebrow">AI SEARCH OPTIMIZATION ACTION SHEET</div>
+    <h1>DESIGND サイト AIO(生成AI検索最適化)対策まとめ</h1>
+  </div>
+  <div class="meta">
+    designd.jp ／ PV・問い合わせ増加の見込みがある施策を優先度順に整理<br>
+    作成日: 2026年12月1日 ／ 対象リポジトリ: teamkitkumazaki/designd
+  </div>
+</div>
+
+<div class="lead">
+  <b>AIOとは:</b> ChatGPT・Perplexity・Google AI Overview・Gemini等の「生成AIによる検索・回答」の中で、自社サイトの情報が引用・紹介される確率を高める取り組み(AEO/LLMO/GEOとも呼ばれる)。通常のSEOと地続きだが、「AIに正確に理解され、信頼できる情報源として選ばれる」ための追加対応が必要。
+</div>
+
+<div class="why-strip">
+  <div class="why-box">
+    <div class="num">37.0%</div>
+    <div class="desc"><b>生成AIを検索に使う人の割合</b>(日本, 2026年2月時点)<br>2025年5月の21.3%から急増中 ※CyberAgent GEO Lab調査</div>
+  </div>
+  <div class="why-box">
+    <div class="num">4.4倍</div>
+    <div class="desc"><b>AI経由流入のCV率</b>は通常のオーガニック検索流入と比べて平均4.4倍高い ※Semrush調査(2025年6月)</div>
+  </div>
+  <div class="why-box">
+    <div class="num">10〜14倍</div>
+    <div class="desc"><b>BtoBサイトの実例</b>でAI経由流入のCV率が通常のブログ経由流入の10〜14倍というデータも ※Flagout社クライアント実績</div>
+  </div>
+</div>
+
+<div class="prereq">
+  <span class="tag">最優先・必須</span>
+  <div><b>本番公開前に「noindex,nofollow」設定の解除が必須。</b> 現在ステージング環境に残っているこの設定が本番に残ったままだと、通常検索はもちろんAI検索にも一切インデックス・引用されず、以下すべての施策が無意味になる。公開作業時に必ず確認。</div>
+</div>
+
+<table class="matrix">
+<colgroup>
+  <col style="width:7%"><col style="width:14%"><col style="width:33%"><col style="width:24%"><col style="width:8%"><col style="width:14%">
+</colgroup>
+<thead>
+<tr>
+  <th>区分</th><th>施策</th><th>内容</th><th>期待できる効果(PV/CV)</th><th>優先度</th><th>対応規模の目安</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td class="cat cat-quick" rowspan="3">技術対応<br>(低コスト・<br>すぐ着手可)</td>
+  <td class="item-name">重複title/OGPタグの解消</td>
+  <td>現状、本番サイトで<b>titleタグとog:imageが2重出力</b>されている不具合を特定。原因は①WordPress標準機能(title-tag)と独自コードの出力が重複、②header.php内に存在しない旧テーマフォルダの画像(404)がハードコードされている点。</td>
+  <td class="effect">AIがページ内容を誤認するリスクを解消。SNSシェア時のサムネイル表示も正常化し、シェア経由の流入機会損失を防止。</td>
+  <td class="prio-high"><span class="badge-h">高</span></td>
+  <td>小(数時間)</td>
+</tr>
+<tr>
+  <td class="item-name">構造化データ(JSON-LD)の実装</td>
+  <td>全ページ共通でOrganization、会社ページにAboutPage、Dlog記事にArticle、各種一覧・詳細ページにBreadcrumbListを追加。現状サイト全体で構造化データが0件。</td>
+  <td class="effect">AIが「会社概要」「記事」等の情報を機械的に正確把握できるようになり、<b>AI回答内での引用確率が向上</b>。検索結果のリッチリザルト表示にも寄与。</td>
+  <td class="prio-high"><span class="badge-h">高</span></td>
+  <td>中(1〜2日)</td>
+</tr>
+<tr>
+  <td class="item-name">canonicalタグの追加</td>
+  <td>現状、全ページでcanonicalタグが未設置。重複URLによる評価分散を防止する基本的なSEO/AIO対応。</td>
+  <td class="effect">検索・AI双方でのページ評価の正規化、評価分散の防止。</td>
+  <td class="prio-high"><span class="badge-m">中</span></td>
+  <td>小(数時間)</td>
+</tr>
+
+<tr>
+  <td class="cat cat-mid" rowspan="3">コンテンツ・<br>情報設計<br>(中期・効果大)</td>
+  <td class="item-name">メンバー紹介の一覧ページ化+Person構造化データ</td>
+  <td>現状、代表・デザイナーの実名入り経歴/受賞歴(D&amp;AD、Cannes Lions、Tokyo ADC、GOOD DESIGN AWARD等、世界的に権威ある賞多数)は詳細ページに存在するが、<b>一覧で辿れる入口が無い</b>(/member/ は404)。Person構造化データも未実装。</td>
+  <td class="effect">既にある強力なE-E-A-T(専門性・権威性)資産をAI・検索エンジンに発見させやすくする。<b>指名検索・代表者名での問い合わせ増加</b>が期待できる、投資対効果の高い施策。</td>
+  <td class="prio-high"><span class="badge-h">高</span></td>
+  <td>中(1〜2日)</td>
+</tr>
+<tr>
+  <td class="item-name">FAQページの新設+FAQPage構造化データ</td>
+  <td>「デザイン会社の選び方」「制作期間・費用感」等、見込み顧客がAIに質問しがちな内容への回答ページが現状存在しない(/faq/ は404)。</td>
+  <td class="effect">AI検索で「ブランディング会社 選び方」等の疑問形クエリに直接回答として引用されやすくなり、<b>問い合わせ前の不安解消→CV障壁を下げる</b>導線を作れる。</td>
+  <td class="prio-high"><span class="badge-m">中</span></td>
+  <td>中(コンテンツ作成含む)</td>
+</tr>
+<tr>
+  <td class="item-name">実績ページの一次情報・数値の継続強化</td>
+  <td>Works詳細ページは既に一定の情報量(文字数)があり良好。今後は<b>ビフォーアフターの具体的数値、独自の制作プロセス知見</b>など他サイトが書けない一次情報を優先的に追加していく。</td>
+  <td class="effect">「要約されるだけのページ」ではなく「引用元として選ばれるページ」になり、AI経由の<b>質の高い指名問い合わせ</b>の獲得に直結しやすい、最もROIの高い方向性。</td>
+  <td class="prio-high"><span class="badge-h">高</span></td>
+  <td>継続対応</td>
+</tr>
+
+<tr>
+  <td class="cat cat-opt" rowspan="2">任意・<br>要見極め</td>
+  <td class="item-name">AIクローラー別のrobots.txt制御</td>
+  <td>現状robots.txtはAIクローラーを区別していない(全許可)。ChatGPT検索用の「OAI-SearchBot」はそのままに、AI学習用の「GPTBot」のみ任意で拒否するなど、方針に応じた制御が可能。</td>
+  <td class="effect note-small">直接のPV/CV効果は限定的。「AI検索には載りたいが学習データ提供は望まない」という方針がある場合のみ検討。</td>
+  <td class="prio-high"><span class="badge-l">低</span></td>
+  <td>小(数十分)</td>
+</tr>
+<tr>
+  <td class="item-name">llms.txt の設置</td>
+  <td>AI向けのサイト要約インデックスを置く新しい提案仕様。ただし主要AIクローラーの大半が現時点で<b>未対応・無視</b>との調査結果が複数あり、実効性は低い。</td>
+  <td class="effect note-small">設置コストは低いが、2026年12月時点では効果はほぼ未検証。優先度は最下位でよい。</td>
+  <td class="prio-high"><span class="badge-l">低</span></td>
+  <td>小(数十分)</td>
+</tr>
+
+</tbody>
+</table>
+
+<div class="footer-notes">
+  <div class="fn"><b>良い土台:</b> GPTBot/ClaudeBot/PerplexityBot/Google-Extended等、主要AIクローラーは現状すべてブロックされておらず(200応答)、クロール自体は問題なし。タイトル・meta descriptionも全ページ型で設定済み。note.com連携も既存の外部露出資産として活用可。</div>
+  <div class="fn"><b>進め方の目安:</b> ①noindex解除(必須)→②技術対応(高)→③メンバー一覧+構造化データ→④FAQ・実績コンテンツの継続強化、の順で着手するのが費用対効果が高い。</div>
+</div>
+
+<div class="footer-bottom">
+  本資料は designd.jp の技術監査(robots.txt / meta tag / 構造化データ / クローラーアクセス確認)および外部AIO関連調査(CyberAgent GEO Lab、Semrush、Flagout等)に基づき作成。開発体制: Claude Code (Sonnet 4.5)
+</div>
+
+</body>
+</html>
