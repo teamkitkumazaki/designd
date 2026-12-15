@@ -40,6 +40,13 @@
 		     ファイル更新日時を自動的にクエリパラメータとして付与する。 -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap">
 		<link rel="stylesheet" href="<?php echo designd_asset_url( '/assets/css/app.min.css' ); ?>">
+<?php
+	/* 構造化データ(JSON-LD)。AIO(生成AI検索最適化)対策として、
+	   Organization / WebSite(トップページのみ) / BreadcrumbList / CreativeWork /
+	   Article 等を各テンプレート側で designd_print_schema() 等を使って出力する。
+	   ここでは共通ヘルパー関数の読み込みのみを行う。 */
+	get_template_part( 'template-parts/schema' );
+?>
 <?php wp_head(); ?>
 
 <?php

@@ -29,6 +29,51 @@ get_header(); ?>
 	/* カテゴリー */
 	$terms = get_the_terms($post->ID, 'news-category');
 
+	/* AIO対策: 対談記事を Article として構造化データ化。
+	   対談相手の会社名は mentions / about に関連付けるが、
+	   星評価等の実在しない評価情報は含めないため Review 型は使わない。 */
+	$schema_image = '';
+	if ( ! empty( $main_visual_url[0] ) ) {
+		$schema_image = $main_visual_url[0];
+	} elseif ( $image ) {
+		$schema_image = $image;
+	}
+
+	$schema_headline = $article_title_inner ? wp_strip_all_tags( $article_title_inner ) : $page_ttl;
+
+	$schema_article = array(
+		'@context'      => 'https://schema.org',
+		'@type'         => 'Article',
+		'headline'      => $schema_headline,
+		'url'           => get_permalink( $post_id ),
+		'author'        => designd_schema_organization_ref(),
+		'publisher'     => designd_schema_organization_ref(),
+		'datePublished' => get_the_date( 'c', $post_id ),
+		'dateModified'  => get_the_modified_date( 'c', $post_id ),
+	);
+	if ( $interview_lead ) {
+		$schema_article['description'] = wp_strip_all_tags( $interview_lead );
+	}
+	if ( $schema_image ) {
+		$schema_article['image'] = $schema_image;
+	}
+	if ( $interview_member ) {
+		/* 対談参加者(クライアント企業・担当者名)を mentions として関連付け。
+		   評価(reviewRating)が実在しないため Review ではなく Article + mentions で表現する。 */
+		$schema_article['mentions'] = array(
+			'@type' => 'Organization',
+			'name'  => wp_strip_all_tags( $interview_member ),
+		);
+	}
+	designd_print_schema( $schema_article );
+
+	designd_print_breadcrumb_schema(
+		array(
+			array( 'name' => 'Home', 'url' => home_url( '/' ) ),
+			array( 'name' => 'Dialogue', 'url' => home_url( '/dialogue/' ) ),
+			array( 'name' => $schema_headline ),
+		)
+	);
 ?>
 
 <article id="dialogueDetail" class="page-dialogue-detail single-page">
