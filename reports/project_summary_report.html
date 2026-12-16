@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>DESIGND サイト改修 プロジェクトサマリー</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    color: #222;
+    line-height: 1.7;
+    font-size: 12.5px;
+    margin: 0;
+  }
+  .cover {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+    background: linear-gradient(135deg, #0f1115 0%, #1c2230 60%, #263047 100%);
+    color: #fff;
+    margin: -18mm -16mm -20mm -16mm;
+    padding: 0 16mm;
+  }
+  .cover .eyebrow {
+    letter-spacing: 0.3em;
+    font-size: 12px;
+    color: #9fb4d8;
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 28px;
+    margin: 0 0 14px 0;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .cover h2 {
+    font-size: 14px;
+    font-weight: 400;
+    color: #d8e0ef;
+    margin: 0 0 36px 0;
+  }
+  .cover .meta {
+    font-size: 12px;
+    color: #aab6cc;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 18px;
+    margin-top: 26px;
+    width: 72%;
+  }
+  .cover .meta div { margin: 4px 0; }
+  .cover .badge {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 7px 18px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #e7ecf7;
+  }
+  .cover .merged {
+    margin-top: 14px;
+    display: inline-block;
+    background: #1e8e3e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 14px;
+    letter-spacing: 0.05em;
+  }
+
+  section { page-break-inside: avoid; margin-bottom: 24px; }
+  h1.section-title {
+    font-size: 17px;
+    color: #1a2744;
+    border-left: 6px solid #2f5fd9;
+    padding-left: 12px;
+    margin: 0 0 12px 0;
+  }
+  h2.sub-title {
+    font-size: 13.5px;
+    color: #1a2744;
+    margin: 16px 0 7px 0;
+    border-bottom: 2px solid #e1e6ef;
+    padding-bottom: 3px;
+  }
+  p { margin: 5px 0; }
+  .lead {
+    background: #f4f7fd;
+    border: 1px solid #dde5f5;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 11.3px;
+  }
+  th, td {
+    border: 1px solid #d4dae6;
+    padding: 5px 7px;
+    text-align: center;
+  }
+  th {
+    background: #223360;
+    color: #fff;
+    font-weight: 500;
+  }
+  tr:nth-child(even) td { background: #f6f8fc; }
+  td.good { color: #1e8e3e; font-weight: 700; }
+  td.label-col { text-align: left; font-weight: 600; background: #eef2fa; }
+  td.label-col-l { text-align: left; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  .note {
+    font-size: 11px;
+    color: #555;
+    background: #fffaf0;
+    border-left: 4px solid #e8b94a;
+    padding: 7px 11px;
+    margin: 7px 0;
+    border-radius: 4px;
+  }
+  .ok-box {
+    font-size: 11px;
+    color: #14532d;
+    background: #eefbf1;
+    border-left: 4px solid #2e9e52;
+    padding: 7px 11px;
+    margin: 7px 0;
+    border-radius: 4px;
+  }
+  .warn-box {
+    font-size: 11px;
+    color: #7a2e00;
+    background: #fff1e8;
+    border-left: 4px solid #d96a2b;
+    padding: 7px 11px;
+    margin: 7px 0;
+    border-radius: 4px;
+  }
+  .commit-code {
+    font-family: "DejaVu Sans Mono", monospace;
+    background: #eef1f7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #223360;
+  }
+  .commit-item {
+    border: 1px solid #e1e6ef;
+    border-radius: 6px;
+    padding: 7px 11px;
+    margin: 5px 0;
+    font-size: 11.3px;
+  }
+  .commit-item .hash {
+    font-family: monospace;
+    color: #2f5fd9;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .phase-badge {
+    display: inline-block;
+    background: #2f5fd9;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin-right: 6px;
+  }
+  .cat-badge {
+    display: inline-block;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin-right: 6px;
+  }
+  .cat-speed { background: #2f5fd9; }
+  .cat-fix   { background: #c0392b; }
+  .cat-ux    { background: #8a5cc9; }
+  .cat-aio   { background: #1e8e3e; }
+  .cat-doc   { background: #8a8a8a; }
+  .two-col { display: flex; gap: 10px; }
+  .two-col > div { flex: 1; }
+  .chart-img { width: 100%; display: block; margin: 6px 0; }
+  .kpi-row { display: flex; gap: 9px; margin: 10px 0 14px 0; }
+  .kpi {
+    flex: 1;
+    background: #f4f7fd;
+    border: 1px solid #dde5f5;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .kpi .num { font-size: 19px; font-weight: 700; color: #2f5fd9; }
+  .kpi .label { font-size: 10px; color: #555; margin-top: 3px; }
+  .footer-note {
+    font-size: 10px;
+    color: #888;
+    text-align: center;
+    margin-top: 24px;
+    border-top: 1px solid #eee;
+    padding-top: 7px;
+  }
+  .toc { margin: 8px 0 0 0; }
+  .toc div {
+    padding: 5px 0;
+    border-bottom: 1px dashed #ccd5e5;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .toc .num { color: #2f5fd9; font-weight: 700; margin-right: 8px; }
+  .deliv-card {
+    border: 1px solid #d4dae6;
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin: 6px 0;
+    background: #fafbfd;
+  }
+  .deliv-card .fname {
+    font-family: monospace;
+    color: #2f5fd9;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover">
+  <div class="eyebrow">PROJECT SUMMARY REPORT</div>
+  <h1>DESIGND コーポレートサイト<br>一連の改修内容 サマリー</h1>
+  <h2>表示速度改善・UX不具合修正・AIO(生成AI検索最適化)対応 まで全フェーズの総括</h2>
+  <div class="badge">開発体制: Claude Code (Sonnet 4.5) による自動開発</div>
+  <div class="merged">● Pull Request #6 は main へマージ済み</div>
+  <div class="meta">
+    <div>対象サイト: https://designd.jp/ (本番) / https://xs284023.xsrv.jp/ (テスト)</div>
+    <div>対象リポジトリ: teamkitkumazaki/designd</div>
+    <div>対象テーマ: wp-content/themes/designd2/</div>
+    <div>対象ブランチ: speed-improvement03 → main (Pull Request #6, Merged)</div>
+    <div>総コミット数: 29件(初回テーマ追加コミットを除く)</div>
+    <div>報告日: 2026年12月16日</div>
+  </div>
+</div>
+
+<!-- ============ 目次 ============ -->
+<section>
+<h1 class="section-title">目次</h1>
+<div class="toc">
+  <div><span><span class="num">1.</span>プロジェクト全体概要</span><span>Overview</span></div>
+  <div><span><span class="num">2.</span>改修フェーズ一覧(タイムライン)</span><span>Timeline</span></div>
+  <div><span><span class="num">3.</span>表示速度改善(フェーズ1〜2)</span><span>Performance</span></div>
+  <div><span><span class="num">4.</span>ファーストビュー安定化・jQuery依存削減(フェーズ3)</span><span>Stability</span></div>
+  <div><span><span class="num">5.</span>表示速度の定量的な改善結果</span><span>Metrics</span></div>
+  <div><span><span class="num">6.</span>UX改善(スプラッシュ画面・動画遅延読込)</span><span>UX</span></div>
+  <div><span><span class="num">7.</span>AIO(生成AI検索最適化)対応</span><span>AIO</span></div>
+  <div><span><span class="num">8.</span>納品済み資料一覧</span><span>Deliverables</span></div>
+  <div><span><span class="num">9.</span>開発体制・検証方法</span><span>Development</span></div>
+  <div><span><span class="num">10.</span>今後の課題・申し送り事項</span><span>Next Steps</span></div>
+</div>
+</section>
+
+<!-- ============ 1. 全体概要 ============ -->
+<section>
+<h1 class="section-title">1. プロジェクト全体概要</h1>
+<div class="lead">
+<p>本プロジェクトは、DESIGND社コーポレートサイト(https://designd.jp/)を対象に、<strong>①表示速度改善、②ファーストビュー表示不具合の修正、③UX改善、④AIO(生成AI検索最適化)対応</strong>の4つの観点から、Gitブランチ <span class="commit-code">speed-improvement03</span> 上で継続的に実施した一連の改修の総括である。全ての改修はAIコーディングエージェント「Claude Code (Sonnet 4.5)」により実装・検証・コミットされ、Pull Request #6として <span class="commit-code">main</span> ブランチへ<strong>マージ済み</strong>である。</p>
+</div>
+<div class="kpi-row">
+  <div class="kpi"><div class="num">29件</div><div class="label">本ブランチでのコミット数</div></div>
+  <div class="kpi"><div class="num">4分野</div><div class="label">速度/不具合修正/UX/AIO</div></div>
+  <div class="kpi"><div class="num">2件</div><div class="label">対外報告用の納品資料(HTML/PDF)</div></div>
+</div>
+<p>改修は時系列で大きく以下の4つの取り組みに分けられる。</p>
+<table>
+<tr><th>取り組み</th><th>概要</th><th>主なコミット数</th></tr>
+<tr><td class="label-col">① 表示速度改善(フェーズ1〜2)</td><td class="label-col-l">画像・フォント・動画・CSSの配信最適化</td><td>5件</td></tr>
+<tr><td class="label-col">② ファーストビュー安定化(フェーズ3)</td><td class="label-col-l">PJAX試行→撤回、jQuery依存削減、表示トリガーの安定化</td><td>13件</td></tr>
+<tr><td class="label-col">③ UX改善</td><td class="label-col-l">スプラッシュ画面復旧、動画の遅延読込</td><td>2件</td></tr>
+<tr><td class="label-col">④ AIO対応・報告資料</td><td class="label-col-l">速度比較レポート、AIO戦略資料、構造化データ(JSON-LD)実装</td><td>5件</td></tr>
+</table>
+</section>
+
+<!-- ============ 2. タイムライン ============ -->
+<section>
+<h1 class="section-title">2. 改修フェーズ一覧(タイムライン)</h1>
+<table>
+<tr><th>日付</th><th>区分</th><th>コミット</th><th>内容</th></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-fix">修正</span></td><td class="commit-code">fa9222f</td><td class="label-col-l">functions.php破損によるソースコード露出(重大不具合)を修正</td></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-doc">整理</span></td><td class="commit-code">f89a382</td><td class="label-col-l">未使用ファイル削除によるリポジトリ軽量化(約170MB超)</td></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-speed">速度</span></td><td class="commit-code">7742978</td><td class="label-col-l">フェーズ1: 画像圧縮/フォントサブセット化/defer・preconnect等 低リスク6項目</td></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-speed">速度</span></td><td class="commit-code">ebe3fbc</td><td class="label-col-l">フェーズ2: 動画軽量化(約81%削減)とCSS5ファイル統合</td></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-fix">修正</span></td><td class="commit-code">0598911 / 5b99335</td><td class="label-col-l">CSS統合時の破損修正、PHP警告出力の修正</td></tr>
+<tr><td>09/04</td><td><span class="cat-badge cat-fix">試行</span></td><td class="commit-code">f0ec73f / 960cee9 / 63318b5</td><td class="label-col-l">PJAX基盤を実装→実機検証で表示崩れを確認し<strong>撤回</strong>(方針転換)</td></tr>
+<tr><td>09/04〜09/05</td><td><span class="cat-badge cat-fix">修正</span></td><td class="commit-code">1efcd47〜389e447</td><td class="label-col-l">フェーズ3: window.load待ち廃止・jQuery依存削減・ファーストビュー表示の安定化(13コミット、詳細は4章)</td></tr>
+<tr><td>09/06</td><td><span class="cat-badge cat-ux">UX</span></td><td class="commit-code">e29d91d</td><td class="label-col-l">TOP/Aboutページ動画の遅延読込化</td></tr>
+<tr><td>11/09</td><td><span class="cat-badge cat-ux">UX</span></td><td class="commit-code">389e447</td><td class="label-col-l">スプラッシュ画面(DESIGND:ロゴ)が表示されない不具合を修正</td></tr>
+<tr><td>11/09</td><td><span class="cat-badge cat-doc">報告</span></td><td class="commit-code">89b746f / 15f34f7</td><td class="label-col-l">速度比較報告書(HTML/PDF)を作成、計8ページ分の計測結果を追加</td></tr>
+<tr><td>12/01</td><td><span class="cat-badge cat-aio">AIO</span></td><td class="commit-code">c4c0339 / 25f28bf</td><td class="label-col-l">AIO対策まとめ資料(1枚, A4横)を作成、Works構造化データの提案を追記</td></tr>
+<tr><td>12/15</td><td><span class="cat-badge cat-aio">AIO</span></td><td class="commit-code">807e102</td><td class="label-col-l">構造化データ(JSON-LD)をサイト全体に実装(CreativeWork/Article/BreadcrumbList/ItemList等)</td></tr>
+<tr><td>12/16</td><td><span class="cat-badge cat-doc">マージ</span></td><td class="commit-code">2a9a71e</td><td class="label-col-l">Pull Request #6 を main へマージ</td></tr>
+</table>
+</section>
+
+<!-- ============ 3. 表示速度改善 ============ -->
+<section>
+<h1 class="section-title">3. 表示速度改善(フェーズ1〜2)</h1>
+<h2 class="sub-title">フェーズ1:低リスク施策による初期改善</h2>
+<div class="commit-item">
+<span class="phase-badge">PHASE 1</span><span class="hash">7742978</span> 表示速度改善フェーズ1(低リスク6項目)
+<ul>
+  <li>アップロード画像の圧縮率適正化(jpeg_quality: 100→82)、大判画像の自動縮小生成を有効化</li>
+  <li>全<span class="commit-code">&lt;script&gt;</span>タグへのdefer属性付与、Google Fonts/GTMへのpreconnect追加</li>
+  <li>全<span class="commit-code">&lt;img&gt;</span>タグへのdecoding="async"統一付与</li>
+  <li><strong>日本語フォント(IPAexGothic)のサブセット化</strong>:woff2形式で2.95MB→441KB(約85%削減)</li>
+  <li>Speculative Loading(投機的プリフェッチ)の対象見直し</li>
+</ul>
+</div>
+<h2 class="sub-title">フェーズ2:動画軽量化とCSS統合</h2>
+<div class="commit-item">
+<span class="phase-badge">PHASE 2</span><span class="hash">ebe3fbc</span> 動画軽量化とCSS統合
+<table style="margin-top:4px;">
+  <tr><th>動画ファイル</th><th>改修前</th><th>改修後</th><th>削減率</th></tr>
+  <tr><td class="label-col">DESIGN-D_Top.mp4</td><td>3.21MB</td><td class="good">0.92MB</td><td class="good">▲71%</td></tr>
+  <tr><td class="label-col">movie_footer.mp4</td><td>0.83MB</td><td class="good">0.54MB</td><td class="good">▲35%</td></tr>
+  <tr><td class="label-col">DESIGN-D_about_1.mp4</td><td>3.66MB</td><td class="good">0.38MB</td><td class="good">▲90%</td></tr>
+  <tr><td class="label-col">DESIGN-D_about_2.mp4</td><td>3.80MB</td><td class="good">0.33MB</td><td class="good">▲91%</td></tr>
+</table>
+<p>CSS5ファイル(animsition/modaal/style/structur/main)を <span class="commit-code">app.min.css</span> 1ファイルへ統合し、Google Fontsも&lt;link&gt;方式に変更し並列ダウンロード化。</p>
+</div>
+<div class="commit-item"><span class="hash">0598911</span> CSS統合時にコメント除去処理で133箇所のCSSが破損していた問題を検知・修正(postcssパース・括弧数一致で検証)</div>
+<div class="commit-item"><span class="hash">f89a382</span> 未使用の動画バックアップ・旧版ファイル・未使用プラグイン等、合計約170MB超を削除しリポジトリを軽量化</div>
+<div class="commit-item"><span class="hash">5b99335</span> head.php / archive-interview.phpの未定義変数によるPHP警告出力を修正</div>
+</section>
+
+<!-- ============ 4. フェーズ3 ============ -->
+<section>
+<h1 class="section-title">4. ファーストビュー安定化・jQuery依存削減(フェーズ3)</h1>
+<div class="lead">
+<p>一覧ページ以外の遷移体験向上を狙いPJAX(部分差し替え)基盤の実装を試みたが、実機検証で表示崩れ(#pjax-content opacity:0固着)のリスクが大きいと判明したため、<strong>自ら方針転換・撤回</strong>。代わりに、既存の見た目・演出は一切変更せず「表示トリガーの安定化」と「jQuery排除」に的を絞って段階的に改修した。</p>
+</div>
+<div class="commit-item"><span class="hash">f0ec73f</span> / <span class="hash">960cee9</span> PJAX基盤の実装(第三段階Phase1)</div>
+<div class="commit-item"><span class="hash">63318b5</span> 実機確認の結果、表示不具合を検知し<strong>方針転換・撤回</strong></div>
+<div class="commit-item"><span class="hash">1efcd47</span> ページ全体読み込み(window.load)待ちを廃止し、DOMContentLoaded相当のタイミングでフェードイン開始(体感速度改善の核心部分)</div>
+<div class="commit-item"><span class="hash">979b694</span> top.js / about.js / dialogue-single.js / dialogue-archive.js の jQuery依存を排除しバニラJS化</div>
+<div class="commit-item"><span class="hash">f0d0fe4</span> 上記変更の副作用(スクロールしないとファーストビューが表示されない不具合)を修正</div>
+<div class="commit-item"><span class="hash">7be8268</span> テスト環境専用の noindex,nofollow タグ追加(本番移行時に削除要・警告コメント付き)</div>
+<div class="commit-item"><span class="hash">38797cd</span> トップページ #parallax が内部遷移時に表示されない不具合を修正(スクリプト実行順序に起因)</div>
+<div class="commit-item"><span class="hash">45c1fa9</span> JS/CSSアセットへの<strong>自動キャッシュバスティング</strong>追加(ファイル更新時刻ベースの?verクエリを自動付与)</div>
+<div class="commit-item"><span class="hash">dd3a742</span> TOP/Aboutページのvideoにposter属性を追加(動画本体の読込完了を待たず静止画を即時表示)</div>
+<div class="commit-item"><span class="hash">52d4dee</span> ファーストビューの時間差フェードインが間欠的に発火しない不具合を修正(強制リフロー+requestAnimationFrame対策)</div>
+<div class="commit-item"><span class="hash">d905500</span> 表示が固まったまま復帰しない場合のフェイルセーフとしてウォッチドッグ処理を追加</div>
+<div class="commit-item"><span class="hash">d682a98</span> ブラウザで最初にアクセスした場合のみファーストビューが表示されない不具合を修正(setTimeoutネスト構造の見直し)</div>
+<div class="note">
+<strong>補足</strong>:「PJAX基盤の実装」は実機検証の結果リスクが大きいと判断し、本番適用前に自ら撤回・方針転換を行った。安全重視の開発プロセスであったことの証跡として記載する。
+</div>
+</section>
+
+<!-- ============ 5. 速度比較結果 ============ -->
+<section>
+<h1 class="section-title">5. 表示速度の定量的な改善結果</h1>
+<p>本番環境(改修前)とテスト環境(改修後)に対してGoogle Lighthouse(Desktop)計測を実施。詳細は別途納品済みの「表示速度改善改修の報告資料」を参照(全8ページ: TOP/About/Works一覧・詳細/Dialogue一覧・詳細/Dlog一覧・詳細)。</p>
+<div class="kpi-row">
+  <div class="kpi"><div class="num">▲57%</div><div class="label">TOPページ総転送量削減</div></div>
+  <div class="kpi"><div class="num">▲73%</div><div class="label">Aboutページ総転送量削減</div></div>
+  <div class="kpi"><div class="num">▲63%</div><div class="label">Dialogue一覧ページ総転送量削減</div></div>
+  <div class="kpi"><div class="num">-3.0秒</div><div class="label">AboutページTTI短縮</div></div>
+</div>
+<img class="chart-img" src="assets/chart_transfer_size.png">
+<table>
+<tr><th>ページ</th><th>本番(改修前)</th><th>テスト(改修後)</th><th>削減率</th></tr>
+<tr><td class="label-col">TOP</td><td>11.75 MB</td><td class="good">5.05 MB</td><td class="good">▲57%</td></tr>
+<tr><td class="label-col">About</td><td>12.35 MB</td><td class="good">3.33 MB</td><td class="good">▲73%</td></tr>
+<tr><td class="label-col">Dialogue一覧</td><td>-</td><td class="good">-</td><td class="good">▲63%</td></tr>
+<tr><td class="label-col">Dlog記事詳細</td><td>-</td><td class="good">-</td><td class="good">▲62%</td></tr>
+</table>
+<div class="ok-box">
+<strong>視覚的差分の検証結果:</strong> Playwrightによるフルページスクリーンショット比較、およびcurlによるHTML/CSS/JS直接比較の両面から、改修前後でユーザーに見える表示内容(デザイン・レイアウト・コンテンツ)に差異がないことを確認済み。検出された候補差分は全てアニメーションの再生タイミング差であり、ソースコード自体は既知の改修コミット以外に差分なし。
+</div>
+</section>
+
+<!-- ============ 6. UX改善 ============ -->
+<section>
+<h1 class="section-title">6. UX改善(スプラッシュ画面・動画遅延読込)</h1>
+<div class="commit-item"><span class="hash">e29d91d</span> TOP/Aboutページの動画をプリロードスキャナから除外し遅延読込化
+<p style="margin:3px 0 0 0;">preload="metadata"だった&lt;video&gt;がHTML解析時点で動画バイトのダウンロードを開始し、フェードイン用スクリプト(jQuery/Lenis/animsition等)とのダウンロード帯域を奪い合っていた問題を解消。preload="none"+data-src化し、common.jsの初期化処理最優先で明示的に読込開始する方式に変更。</p>
+</div>
+<div class="commit-item"><span class="hash">389e447</span> トップページ初回アクセス時の「DESIGND:」ロゴのスプラッシュアニメーションが表示されない不具合を修正
+<p style="margin:3px 0 0 0;">以前のjQuery撤去リファクタリングで <span class="commit-code">$(elm).show()</span> を <span class="commit-code">elm.style.display = ''</span> に置き換えたことが原因(両者の挙動差異)。<span class="commit-code">elm.style.display = 'block'</span> に修正しCSS側のdisplay:noneを確実に上書きするよう対応。</p>
+</div>
+</section>
+
+<!-- ============ 7. AIO対応 ============ -->
+<section>
+<h1 class="section-title">7. AIO(生成AI検索最適化)対応</h1>
+<h2 class="sub-title">7-1. AIO対策まとめ資料(戦略提案)</h2>
+<div class="commit-item"><span class="hash">c4c0339</span> / <span class="hash">25f28bf</span> AIO対策まとめ資料(1枚, A4横)を作成
+<p style="margin:3px 0 0 0;">designd.jpで実施可能なAIO対策を、期待されるPV/CV増加効果とともに優先度順(高/中/低)に整理。主な内容: 生成AI検索利用率37.0%・AI経由流入CV率4.4〜14倍という統計データ、重複title/OGPタグ不具合の原因特定、構造化データ・canonicalタグの未実装の指摘、メンバー経歴等のE-E-A-T資産活用不足、FAQページ新設の提案、本番公開前のnoindex,nofollow解除が全施策の前提条件である旨。後日、Works(制作実績)のCreativeWork構造化データ化についての具体的な提案行を追記した。</p>
+</div>
+<h2 class="sub-title">7-2. 構造化データ(JSON-LD)の実装</h2>
+<div class="commit-item"><span class="hash">807e102</span> 構造化データ(JSON-LD)をサイト全体に実装
+<p style="margin:3px 0 0 0;">上記で提案した施策のうち、構造化データ部分を実際にコードへ実装。</p>
+</div>
+<table>
+<tr><th>対象ページ</th><th>実装した型</th><th>内容</th></tr>
+<tr><td class="label-col">トップページ</td><td>Organization / WebSite</td><td class="label-col-l">会社名・住所・SNSリンク等の基本情報</td></tr>
+<tr><td class="label-col">制作実績(Works)詳細</td><td>CreativeWork</td><td class="label-col-l">クライアント名→Organization関連付け、業務領域→keywords、制作期間→temporalCoverage</td></tr>
+<tr><td class="label-col">制作実績(Works)一覧</td><td>ItemList</td><td class="label-col-l">直近12件をCreativeWorkのリストとして出力</td></tr>
+<tr><td class="label-col">お客様の声(Dialogue)詳細</td><td>Article + mentions</td><td class="label-col-l">対談参加者をmentionsとして関連付け(下記の通りReview型は不使用)</td></tr>
+<tr><td class="label-col">D:Log記事詳細</td><td>Article</td><td class="label-col-l">記事タイトル・公開日・抜粋等</td></tr>
+<tr><td class="label-col">各種一覧・詳細・固定ページ</td><td>BreadcrumbList</td><td class="label-col-l">Works/Dialogue/Dlogのarchive・single、About、Contact</td></tr>
+</table>
+<div class="warn-box">
+<strong>設計判断:Review型をあえて使用しなかった理由</strong><br>
+お客様の声(Dialogue)は対談形式のインタビュー記事であり、実在する星評価・ユーザーレビューは存在しない。ここで schema.org の<span class="commit-code">Review</span>/<span class="commit-code">AggregateRating</span>型を使うと、実際には存在しない評価情報を構造化データとして申告することになり、Googleの構造化データポリシー違反(手動対策)のリスクがある。そのため、対談記事は<span class="commit-code">Article</span>型+<span class="commit-code">mentions</span>(対談相手企業をOrganizationとして関連付け)という、実態に即した安全な設計を採用した。
+</div>
+<p>実装ファイル: <span class="commit-code">template-parts/schema.php</span>(新規・共通ヘルパー)、<span class="commit-code">header.php</span>、<span class="commit-code">single-works.php</span>、<span class="commit-code">single-interview.php</span>、<span class="commit-code">single-dlog.php</span>、<span class="commit-code">archive-works.php</span>、<span class="commit-code">archive-interview.php</span>、<span class="commit-code">archive-dlog.php</span>、<span class="commit-code">page-about.php</span>、<span class="commit-code">page-contact.php</span>。全ファイルで<span class="commit-code">php -l</span>構文チェック済み、エラーなし。</p>
+</section>
+
+<!-- ============ 8. 納品資料一覧 ============ -->
+<section>
+<h1 class="section-title">8. 納品済み資料一覧</h1>
+<div class="deliv-card">
+  <span class="fname">reports/speed_improvement_report.html / .pdf</span>
+  <p style="margin:4px 0 0 0;">表示速度改善改修の報告資料(全11ページ、A4縦)。改修の目的・開発体制・フェーズ別改修内容・Lighthouse計測による速度比較(TOP/About/Works/Dialogue/Dlog 計8ページ分)・視覚的差分がないことの調査結果・総括を収録。</p>
+</div>
+<div class="deliv-card">
+  <span class="fname">reports/aio_action_sheet.html / .pdf</span>
+  <p style="margin:4px 0 0 0;">AIO(生成AI検索最適化)対策まとめ資料(1枚、A4横)。期待PV/CV効果とともに優先度順に施策を整理した戦略提案資料。</p>
+</div>
+<div class="deliv-card">
+  <span class="fname">reports/project_summary_report.html / .pdf(本資料)</span>
+  <p style="margin:4px 0 0 0;">本スレッドで実施した一連の改修内容(速度改善・不具合修正・UX改善・AIO対応・構造化データ実装)の全体サマリー。</p>
+</div>
+</section>
+
+<!-- ============ 9. 開発体制 ============ -->
+<section>
+<h1 class="section-title">9. 開発体制・検証方法</h1>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td class="label-col">使用AIモデル</td><td>Claude Code (Sonnet 4.5)</td></tr>
+<tr><td class="label-col">作業範囲</td><td>要件分析 → コード実装 → 構文/静的検証 → Git管理 → PR作成・更新 → 検証レポート作成</td></tr>
+<tr><td class="label-col">対象ブランチ</td><td><span class="commit-code">speed-improvement03</span> → <span class="commit-code">main</span>(Pull Request #6・<strong>マージ済み</strong>)</td></tr>
+<tr><td class="label-col">コミット件数</td><td>本ブランチ内 29件(各コミットは単一目的の粒度で分割し、日本語で詳細な理由・原因・対策を記述)</td></tr>
+<tr><td class="label-col">検証方法</td><td><span class="commit-code">php -l</span>(全PHPファイル構文チェック)・<span class="commit-code">node --check</span>(全JSファイル構文チェック)を各コミットで実施。加えてLighthouse計測・ソースコード差分比較・スクリーンショット比較による動作/見た目確認を実施。なお本サンドボックス環境にWordPress実行環境は無いため、JSON-LD出力内容やSCFフィールド解決等の最終的な動作確認はステージング環境での確認を推奨。</td></tr>
+</table>
+</section>
+
+<!-- ============ 10. 今後の課題 ============ -->
+<section>
+<h1 class="section-title">10. 今後の課題・申し送り事項</h1>
+<ul>
+  <li><strong>⚠️ noindex,nofollowタグの削除(最優先)</strong>:テスト環境では全ページに<span class="commit-code">noindex,nofollow</span>を付与している(<span class="commit-code">template-parts/head.php</span>)。本番公開前に必ず削除する必要がある。これを忘れると、速度改善・AIO対応を含む全施策が検索・AI引用に反映されない。</li>
+  <li><strong>重複title/OGPタグの解消(未着手)</strong>:<span class="commit-code">add_theme_support('title-tag')</span>との重複、および<span class="commit-code">header.php</span>内の存在しない旧テーマフォルダ(designd)を参照するハードコードされたog:imageが原因。AIO資料で指摘済みだが未修正。</li>
+  <li><strong>canonicalタグの追加(未着手)</strong>:全ページで未設置。</li>
+  <li><strong>FAQページ+FAQPage構造化データ(未着手)</strong>:新規コンテンツ作成が必要な中期施策。</li>
+  <li><strong>メンバー一覧ページ+Person構造化データ(未着手・提案中)</strong>:代表・デザイナーの実名入り受賞歴(D&amp;AD、Cannes Lions等)を活かす施策として提案済み、ユーザーからの着手指示待ち。</li>
+  <li><strong>構造化データのステージング検証(推奨)</strong>:807e102でコードは実装済みだが、Google Rich Results Testによる実際のJSON-LD出力検証をステージング環境で行うことを推奨。</li>
+  <li><strong>jQuery依存の完全排除(継続課題)</strong>:works-archive.js / dlog-archive.js / common.js には引き続きjQuery依存が残っている(jquery.inviewのIntersectionObserver化、modaalのバニラJS化等)。</li>
+</ul>
+<p class="footer-note">本報告書は Claude Code (Sonnet 4.5) による一連の開発成果物を基に、Gitコミット履歴・既存納品資料の内容を集約して作成したものです。各施策の詳細データ(Lighthouse JSON、スクリーンショット、curlログ)は別途提供可能です。</p>
+</section>
+
+</body>
+</html>
