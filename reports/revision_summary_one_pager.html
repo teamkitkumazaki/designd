@@ -178,7 +178,7 @@
 </div>
 
 <div class="lead">
-  <b>概要:</b> 表示速度・一部ページの表示不具合・検索/生成AI経由での見つけやすさ(AIO)の課題に対応するため、既存テーマのソースコードに改修を行いました。<b>デザイン・レイアウト・コンテンツ・ページ構成は一切変更しておらず</b>、変更はすべて裏側の実装(配信最適化・コードの安定化・メタ情報の追加)です。Pull Requestとして管理し、全変更をレビュー可能な状態で<b>mainブランチへマージ済み</b>です。
+  <b>概要:</b> 表示速度・保守性・検索/生成AI経由での見つけやすさ(AIO)の課題に対応するため、既存テーマのソースコードに改修を行いました。<b>デザイン・レイアウト・コンテンツ・ページ構成は一切変更しておらず</b>、変更はすべて裏側の実装(配信最適化・コードの安定化・メタ情報の追加)です。Pull Requestとして管理し、全変更をレビュー可能な状態で<b>mainブランチへマージ済み</b>です。
 </div>
 
 <div class="kpi-row">
@@ -199,11 +199,14 @@
         <li>日本語フォントのサブセット化(約85%削減)</li>
         <li>CSS5ファイルの1ファイル統合、JS/CSSの読込順最適化</li>
         <li>自動キャッシュバスティング導入(更新反映漏れ防止)</li>
+        <li>jQuery依存コードの段階的なバニラJS化(保守性向上)</li>
       </ul>
-      <div class="eff">効果: ページ総転送量 TOP▲57%/About▲73%、体感速度・SEO評価の改善</div>
+      <div class="eff">効果: ページ総転送量 TOP▲57%/About▲73%、体感速度・SEO評価の改善、保守コスト低減</div>
     </div>
+  </div>
 
-    <h2 class="section-title cat-ux-bg">③ UX改善</h2>
+  <div>
+    <h2 class="section-title cat-ux-bg">② UX改善</h2>
     <div class="cat-box">
       <ul>
         <li>トップページのスプラッシュ(ロゴ)演出の復旧</li>
@@ -211,21 +214,8 @@
       </ul>
       <div class="eff">効果: 初期表示の体感速度向上、演出の安定動作</div>
     </div>
-  </div>
 
-  <div>
-    <h2 class="section-title cat-fix-bg">② 表示不具合の修正</h2>
-    <div class="cat-box">
-      <ul>
-        <li>ソースコードがそのまま画面表示される重大不具合の修正</li>
-        <li>ファーストビューが表示されない/固まる不具合の解消</li>
-        <li>jQuery依存コードの段階的なバニラJS化(保守性向上)</li>
-        <li>PJAX(部分遷移)化を試行→リスク判断により安全に撤回</li>
-      </ul>
-      <div class="eff">効果: 表示の安定性向上、将来の保守コスト低減</div>
-    </div>
-
-    <h2 class="section-title cat-aio-bg">④ AIO(生成AI検索最適化)対応</h2>
+    <h2 class="section-title cat-aio-bg">③ AIO(生成AI検索最適化)対応</h2>
     <div class="cat-box">
       <ul>
         <li>構造化データ(JSON-LD)を全ページに追加<br>(会社概要/制作実績/お客様の声/記事 等)</li>
