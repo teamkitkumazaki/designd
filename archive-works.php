@@ -9,7 +9,55 @@
 $filter_taxonomy = isset($_GET['works-category']) ? 'works-category' : (isset($_GET['client-category']) ? 'client-category' : '');
 $filter_term     = $filter_taxonomy ? sanitize_text_field($_GET[$filter_taxonomy]) : '';
 
-get_header(); ?>
+get_header();
+
+/* AIO対策: 制作実績一覧を ItemList として構造化データ化。
+   直近の制作実績(最大12件)を CreativeWork の配列として列挙し、
+   ポートフォリオ全体をAIが俯瞰しやすい形で提示する。 */
+$schema_works_query = new WP_Query(
+	array(
+		'post_type'      => 'works',
+		'posts_per_page' => 12,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+		'post_status'    => 'publish',
+	)
+);
+if ( $schema_works_query->have_posts() ) {
+	$schema_list_items = array();
+	$schema_position   = 0;
+	while ( $schema_works_query->have_posts() ) {
+		$schema_works_query->the_post();
+		$schema_position++;
+		$schema_list_items[] = array(
+			'@type'    => 'ListItem',
+			'position' => $schema_position,
+			'item'     => array(
+				'@type' => 'CreativeWork',
+				'name'  => get_the_title(),
+				'url'   => get_permalink(),
+			),
+		);
+	}
+	wp_reset_postdata();
+
+	designd_print_schema(
+		array(
+			'@context'        => 'https://schema.org',
+			'@type'           => 'ItemList',
+			'name'            => 'Works | デザインで株式会社',
+			'itemListElement' => $schema_list_items,
+		)
+	);
+}
+
+designd_print_breadcrumb_schema(
+	array(
+		array( 'name' => 'Home', 'url' => home_url( '/' ) ),
+		array( 'name' => 'Works' ),
+	)
+);
+?>
 
 	<section id="aboutus__works-archive" class="dflt maincontents dark">
 		<div class="section_inner two-column">

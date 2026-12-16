@@ -11,6 +11,14 @@ get_header();
    未定義のままだとPHPの警告文がページに出力されてしまうため必ず定義する。 */
 $filter_taxonomy = '';
 $filter_term     = '';
+
+/* AIO対策: パンくずリストの構造化データ */
+designd_print_breadcrumb_schema(
+	array(
+		array( 'name' => 'Home', 'url' => home_url( '/' ) ),
+		array( 'name' => 'Dialogue' ),
+	)
+);
 ?>
 
 <section id="dialogue-archive" class="dflt maincontents anim-trigger">

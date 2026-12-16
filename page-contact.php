@@ -4,7 +4,16 @@
  *
  * @package DESIGN:D ver2
  */
-get_header(); ?>
+get_header();
+
+/* AIO対策: パンくずリストの構造化データ */
+designd_print_breadcrumb_schema(
+	array(
+		array( 'name' => 'Home', 'url' => home_url( '/' ) ),
+		array( 'name' => 'Contact' ),
+	)
+);
+?>
 
 <section id="contact" class="dflt anim-trigger maincontents">
 	<div class="section_inner two-column">

@@ -20,6 +20,53 @@ get_header(); ?>
 	$sp_main_url = wp_get_attachment_image_src($image_sp, 'medium_large');
 	$article = SCF::get('article_contents',$post_id);
 
+	/* AIO対策: 構造化データ(JSON-LD)用の説明文を本文冒頭から生成 */
+	$schema_description = '';
+	if ( ! empty( $article[0]['article_description'] ) ) {
+		$schema_description = str_replace( array( "\r\n", "\r", "\n" ), '', $article[0]['article_description'] );
+		$schema_description = wp_strip_all_tags( $schema_description );
+	}
+
+	/* 制作実績(Works) を CreativeWork として構造化データ化。
+	   クライアント名を Organization として about に関連付けることで、
+	   「どの会社の、どんな種類の仕事をしたか」をAIが機械的に把握できるようにする。 */
+	$schema_creative_work = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'CreativeWork',
+		'name'        => $page_ttl,
+		'url'         => get_permalink( $post_id ),
+		'creator'     => designd_schema_organization_ref(),
+		'publisher'   => designd_schema_organization_ref(),
+	);
+	if ( $schema_description ) {
+		$schema_creative_work['description'] = $schema_description;
+	}
+	if ( $image ) {
+		$schema_creative_work['image'] = $image;
+	}
+	if ( $client_name ) {
+		$schema_creative_work['about'] = array(
+			'@type' => 'Organization',
+			'name'  => wp_strip_all_tags( $client_name ),
+		);
+	}
+	if ( $work_type ) {
+		/* 「Creative Direction / Art Direction / ...」のようなスラッシュ区切りを
+		   keywords 配列として渡す。 */
+		$schema_creative_work['keywords'] = array_map( 'trim', explode( '/', wp_strip_all_tags( $work_type ) ) );
+	}
+	if ( $periods ) {
+		$schema_creative_work['temporalCoverage'] = wp_strip_all_tags( $periods );
+	}
+	designd_print_schema( $schema_creative_work );
+
+	designd_print_breadcrumb_schema(
+		array(
+			array( 'name' => 'Home', 'url' => home_url( '/' ) ),
+			array( 'name' => 'Works', 'url' => home_url( '/works/' ) ),
+			array( 'name' => $page_ttl ),
+		)
+	);
 ?>
 
 <article id="worksDetail" class="page-works-detail single-page">
