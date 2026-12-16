@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>DESIGND サイト改修内容 サマリー(1枚)</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm 8mm 12mm; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    color: #222;
+    line-height: 1.4;
+    font-size: 10.3px;
+    margin: 0;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1a2744;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+  .header .eyebrow {
+    letter-spacing: 0.15em;
+    font-size: 9.5px;
+    color: #2f5fd9;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .header h1 {
+    font-size: 17px;
+    margin: 0;
+    color: #1a2744;
+    font-weight: 700;
+  }
+  .header .meta {
+    font-size: 9.3px;
+    color: #666;
+    text-align: right;
+    line-height: 1.55;
+  }
+
+  .lead {
+    background: #f4f7fd;
+    border: 1px solid #dde5f5;
+    border-radius: 6px;
+    padding: 7px 11px;
+    margin-bottom: 7px;
+    font-size: 9.8px;
+    color: #333;
+  }
+  .lead b { color: #1a2744; }
+
+  .kpi-row { display: flex; gap: 7px; margin-bottom: 7px; }
+  .kpi {
+    flex: 1;
+    background: linear-gradient(135deg, #1a2744 0%, #2f5fd9 100%);
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 9px;
+    text-align: center;
+  }
+  .kpi .num { font-size: 16px; font-weight: 800; }
+  .kpi .label { font-size: 8px; opacity: 0.95; margin-top: 1px; }
+
+  .section-title {
+    font-size: 11.5px;
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 4px 4px 0 0;
+    margin: 0;
+  }
+  .cat-speed-bg { background: #2f5fd9; }
+  .cat-fix-bg   { background: #c0392b; }
+  .cat-ux-bg    { background: #8a5cc9; }
+  .cat-aio-bg   { background: #1e8e3e; }
+
+  .cat-box {
+    border: 1px solid #d4dae6;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 5px 9px 6px 9px;
+    margin-bottom: 6px;
+  }
+  .cat-box ul { margin: 2px 0 2px 15px; padding: 0; }
+  .cat-box li { margin: 1.5px 0; font-size: 9.2px; line-height: 1.35; }
+  .cat-box .eff {
+    font-size: 8.6px;
+    color: #1e8e3e;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8px;
+    margin: 3px 0 2px 0;
+  }
+  table.data th {
+    background: #223360;
+    color: #fff;
+    font-weight: 600;
+    padding: 2px 5px;
+    text-align: center;
+  }
+  table.data td {
+    border: 1px solid #d4dae6;
+    padding: 2px 5px;
+    text-align: center;
+  }
+  table.data td.label-col { text-align: left; font-weight: 600; background: #eef2fa; }
+  .good { color: #1e8e3e; font-weight: 700; }
+
+  .note-box {
+    background: #fff4e5;
+    border: 1.5px solid #e8a93d;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin-bottom: 6px;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .note-box .tag {
+    background: #c0392b;
+    color: #fff;
+    font-size: 8.3px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  .footer-notes { display: flex; gap: 7px; margin-top: 4px; }
+  .footer-notes .fn {
+    flex: 1;
+    font-size: 7.6px;
+    color: #555;
+    background: #f6f8fc;
+    border-left: 3px solid #2f5fd9;
+    padding: 3px 7px;
+    border-radius: 3px;
+    line-height: 1.3;
+  }
+  .footer-notes .fn b { color: #1a2744; }
+  .footer-bottom {
+    text-align: center;
+    font-size: 7.3px;
+    color: #999;
+    margin-top: 4px;
+    border-top: 1px solid #eee;
+    padding-top: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="eyebrow">WEBSITE REVISION SUMMARY</div>
+    <h1>DESIGND サイト改修内容 サマリー</h1>
+  </div>
+  <div class="meta">
+    対象サイト: https://designd.jp/ ／ テーマ: wp-content/themes/designd2/<br>
+    対応期間: 2026年9月〜12月 ／ 作成日: 2026年12月16日
+  </div>
+</div>
+
+<div class="lead">
+  <b>概要:</b> 表示速度・一部ページの表示不具合・検索/生成AI経由での見つけやすさ(AIO)の課題に対応するため、既存テーマのソースコードに改修を行いました。<b>デザイン・レイアウト・コンテンツ・ページ構成は一切変更しておらず</b>、変更はすべて裏側の実装(配信最適化・コードの安定化・メタ情報の追加)です。Pull Requestとして管理し、全変更をレビュー可能な状態で<b>mainブランチへマージ済み</b>です。
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="num">▲57%</div><div class="label">TOPページ 総転送量削減</div></div>
+  <div class="kpi"><div class="num">▲73%</div><div class="label">Aboutページ 総転送量削減</div></div>
+  <div class="kpi"><div class="num">-3.0秒</div><div class="label">About TTI短縮(操作可能になるまで)</div></div>
+  <div class="kpi"><div class="num">29件</div><div class="label">コミット件数(全て日本語で記録)</div></div>
+</div>
+
+<div class="two-col-grid">
+
+  <div>
+    <h2 class="section-title cat-speed-bg">① 表示速度の改善</h2>
+    <div class="cat-box">
+      <ul>
+        <li>画像の圧縮率・自動縮小の適正化</li>
+        <li>動画の再エンコードによる軽量化(計 約81%削減)</li>
+        <li>日本語フォントのサブセット化(約85%削減)</li>
+        <li>CSS5ファイルの1ファイル統合、JS/CSSの読込順最適化</li>
+        <li>自動キャッシュバスティング導入(更新反映漏れ防止)</li>
+      </ul>
+      <div class="eff">効果: ページ総転送量 TOP▲57%/About▲73%、体感速度・SEO評価の改善</div>
+    </div>
+
+    <h2 class="section-title cat-ux-bg">③ UX改善</h2>
+    <div class="cat-box">
+      <ul>
+        <li>トップページのスプラッシュ(ロゴ)演出の復旧</li>
+        <li>ファーストビュー動画の遅延読込化(表示優先度の最適化)</li>
+      </ul>
+      <div class="eff">効果: 初期表示の体感速度向上、演出の安定動作</div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="section-title cat-fix-bg">② 表示不具合の修正</h2>
+    <div class="cat-box">
+      <ul>
+        <li>ソースコードがそのまま画面表示される重大不具合の修正</li>
+        <li>ファーストビューが表示されない/固まる不具合の解消</li>
+        <li>jQuery依存コードの段階的なバニラJS化(保守性向上)</li>
+        <li>PJAX(部分遷移)化を試行→リスク判断により安全に撤回</li>
+      </ul>
+      <div class="eff">効果: 表示の安定性向上、将来の保守コスト低減</div>
+    </div>
+
+    <h2 class="section-title cat-aio-bg">④ AIO(生成AI検索最適化)対応</h2>
+    <div class="cat-box">
+      <ul>
+        <li>構造化データ(JSON-LD)を全ページに追加<br>(会社概要/制作実績/お客様の声/記事 等)</li>
+        <li>AI検索(ChatGPT・Gemini等)経由での被引用を見据えた技術対応</li>
+        <li>今後の施策(canonical・FAQ等)を提案資料として整理</li>
+      </ul>
+      <div class="eff">効果: 検索・AI経由の指名流入/問い合わせ増加が期待</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note-box">
+  <span class="tag">ご確認のお願い</span>
+  <div>現在はテスト環境向けの<b>noindex,nofollow</b>設定が入っています。本番反映時は必ず解除が必要です。今後の保守対応について、コード一式の共有や引き継ぎに関するご相談がございましたらお気軽にご連絡ください。</div>
+</div>
+
+<table class="data">
+<tr><th>検証項目</th><th>内容</th></tr>
+<tr><td class="label-col">コード品質チェック</td><td>全変更に対しPHP/JavaScriptの構文チェックを実施、エラーなしを確認</td></tr>
+<tr><td class="label-col">見た目の変更有無</td><td>本番/テスト環境のスクリーンショット比較・ソースコード直接比較により、視覚的な差分がないことを確認済み</td></tr>
+<tr><td class="label-col">開発体制</td><td>AIコーディングエージェント「Claude Code」を用い、要件整理〜実装〜検証〜Git管理まで一貫して実施</td></tr>
+</table>
+
+<div class="footer-notes">
+  <div class="fn"><b>管理方法:</b> 全ての変更はGitHub上でPull Requestとして記録・レビュー可能な状態になっています(リポジトリ: teamkitkumazaki/designd)。</div>
+  <div class="fn"><b>資料について:</b> より詳細な変更履歴(コミット単位の背景・原因・対策)をまとめた報告資料も別途ございます。ご希望の際はお申し付けください。</div>
+</div>
+
+<div class="footer-bottom">
+  本資料は designd.jp の改修内容を関係者向けに簡潔に取りまとめたものです。開発体制: Claude Code (Sonnet 4.5)
+</div>
+
+</body>
+</html>
